@@ -1,0 +1,173 @@
+logs
+
+CREATE DATABASE Zadanie1105;
+CREATE TABLE Pracownicy( identyfikator_pracownika int PRIMARY KEY AUTO_INCREMENT, imie_pracownika varchar(30) NOT NULL, PESEL int(11) UNIQUE, pensja DECIMAL(10,2) DEFAULT 4000.00, data_zatrudnienia date NOT NULL, typ_etatu ENUM('pełny', '1/2', '1/4') DEFAULT 'pełny', numer_telefonu varchar(15) NULL );
+CREATE TABLE Stanowiska( identyfikator_stanowiska int primary key AUTO_INCREMENT, nazwa_stanowiska varchar(40) NOT NULL, opis_stanowiska text, stawka_godzinowa decimal(10,2) DEFAULT 0, data_waznosci_stanowiska date );
+CREATE TABLE Projekty( identyfikator_projektu int PRIMARY KEY AUTO_INCREMENT, nazwa_projektu varchar(50) NOT NULL, budżet_projektu decimal(10,2) DEFAULT 10000, data_rozpoczecia_projektu date NULL, priorytet_projektu ENUM('niski','średni','wysoki') DEFAULT 'średni', opis_projektu text NULL );
+CREATE TABLE Dzialy( identyfikator_dzialu int PRIMARY KEY AUTO_INCREMENT, nazwa_dzialu varchar(30) NOT NULL, numer_telefonu_dzialu varchar(30) NULL, budzet_roczny_dzialu decimal(10,2) DEFAULT 0 );
+SELECT * FROM `dzialy`
+SELECT * FROM `dzialy`
+SELECT * FROM `dzialy`
+drop table dzialy;
+CREATE TABLE Dzialy( identyfikator_dzialu int PRIMARY KEY AUTO_INCREMENT, nazwa_dzialu varchar(30) NOT NULL, numer_telefonu_dzialu varchar(30) NULL, budzet_roczny_dzialu decimal(10,2) DEFAULT 0, data_utworzenia_dzialu date DEFAULT CURRENT_DATE );
+CREATE TABLE Premie( identyfikator_premii int PRIMARY KEY AUTO_INCREMENT, kwota_premii decimal(10,2) NOT NULL, rok_przyznania_premii YEAR NOT NULL, typ_premii ENUM('uznaniowa','stała','okolicznościowa') DEFAULT 'uznaniowa', data_wypłaty_premii DATE NULL );
+INSERT INTO dzialy(nazwa_dzialu,numer_telefonu_dzialu,budzet_roczny_dzialu,data_utworzenia_dzialu) VALUES("Dział 1","123123123","100000",CURRENT_DATE);
+INSERT INTO dzialy(nazwa_dzialu,numer_telefonu_dzialu,budzet_roczny_dzialu,data_utworzenia_dzialu) VALUES("Dział 2","890241852","120000",CURRENT_DATE);
+INSERT INTO dzialy(nazwa_dzialu,numer_telefonu_dzialu,budzet_roczny_dzialu,data_utworzenia_dzialu) VALUES("Dział 3","172990421","150000",CURRENT_DATE);
+INSERT INTO dzialy(nazwa_dzialu,numer_telefonu_dzialu,budzet_roczny_dzialu,data_utworzenia_dzialu) VALUES("Dział 4","172990421","150000",CURRENT_DATE);
+SELECT * FROM `dzialy`
+INSERT INTO dzialy(nazwa_dzialu,numer_telefonu_dzialu,budzet_roczny_dzialu,data_utworzenia_dzialu) VALUES("Dział 5","322990111","120000",CURRENT_DATE);
+SELECT * FROM `pracownicy`
+drop table pracownicy;
+CREATE TABLE Pracownicy( identyfikator_pracownika int PRIMARY KEY AUTO_INCREMENT, imie_pracownika varchar(30) NOT NULL, nazwisko_pracownika varchar(40) NOT NULL, PESEL int(11) UNIQUE, pensja DECIMAL(10,2) DEFAULT 4000.00, data_zatrudnienia date NOT NULL, typ_etatu ENUM('pełny', '1/2', '1/4') DEFAULT 'pełny', numer_telefonu varchar(15) NULL );
+INSERT into pracownicy(imie_pracownika,nazwisko_pracownika,PESEL,pensja,data_zatrudnienia,typ_etatu,numer_telefonu) VALUES ("Marcin","Wiśniewski","79062632911","5000",CURRENT_DATE,"pełny","768594321");
+INSERT into pracownicy(imie_pracownika,nazwisko_pracownika,PESEL,pensja,data_zatrudnienia,typ_etatu,numer_telefonu) VALUES ("Andrzej","Michalski","88071944539","5000",CURRENT_DATE,"1/2","223521987");
+INSERT into pracownicy(imie_pracownika,nazwisko_pracownika,PESEL,pensja,data_zatrudnienia,typ_etatu,numer_telefonu) VALUES ("Michał","Sikorski","99021945519","5000",CURRENT_DATE,"1/2","133855999");
+INSERT into pracownicy(imie_pracownika,nazwisko_pracownika,PESEL,pensja,data_zatrudnienia,typ_etatu,numer_telefonu) VALUES ("Kuba","Michałek","96092763291","10000",CURRENT_DATE,"pełny","544789654");
+INSERT into pracownicy(imie_pracownika,nazwisko_pracownika,PESEL,pensja,data_zatrudnienia,typ_etatu,numer_telefonu) VALUES ("Daniel","Szym","88042031642","10000",CURRENT_DATE,"pełny","534275889");
+INSERT into premie(kwota_premii, rok_przyznania_premii, typ_premii, data_wypłaty_premii) VALUES ("4000",2025,"uznaniowa",CURRENT_DATE);
+INSERT into premie(kwota_premii, rok_przyznania_premii, typ_premii, data_wypłaty_premii) VALUES ("1000",2026,"stała",CURRENT_DATE);
+INSERT into premie(kwota_premii, rok_przyznania_premii, typ_premii, data_wypłaty_premii) VALUES ("2000",2026,"stała",CURRENT_DATE);
+INSERT into premie(kwota_premii, rok_przyznania_premii, typ_premii, data_wypłaty_premii) VALUES ("5000",2026,"okolicznościowa",CURRENT_DATE);
+INSERT into premie(kwota_premii, rok_przyznania_premii, typ_premii, data_wypłaty_premii) VALUES ("2500",2026,"okolicznościowa",CURRENT_DATE);
+INSERT into projekty(nazwa_projektu,budżet_projektu,data_rozpoczecia_projektu,priorytet_projektu,opis_projektu) VALUES ("YouTube",100000,CURRENT_DATE,"wysoki","platforma społecznościowa do wrzucania filmów");
+INSERT into projekty(nazwa_projektu,budżet_projektu,data_rozpoczecia_projektu,priorytet_projektu,opis_projektu) VALUES ("TikTok",150000,"2016-03-10","średni","platforma społecznościowa do wrzucania krótkich filmików");
+INSERT into projekty(nazwa_projektu,budżet_projektu,data_rozpoczecia_projektu,priorytet_projektu,opis_projektu) VALUES ("Facebook",200000,"2010-01-10","niski","platforma społecznościowa do dzielenia się filmami i zdjęciami z najomymi");
+INSERT into projekty(nazwa_projektu,budżet_projektu,data_rozpoczecia_projektu,priorytet_projektu,opis_projektu) VALUES ("instagram",100000,"2014-03-11","średni","platforma społecznościowa do wrzucania zdjęć");
+INSERT into projekty(nazwa_projektu,budżet_projektu,data_rozpoczecia_projektu,priorytet_projektu,opis_projektu) VALUES ("Chess.com",50000,"2005-07-01","średni","strona do grania w szachy z ludzmi na całym świecie");
+insert into stanowiska(nazwa_stanowiska,opis_stanowiska,stawka_godzinowa,data_waznosci_stanowiska) VALUES ("Junior Frontend","początkujący programista odpowiedzialny za tworzenie wizualnej, interaktywnej strony aplikacji lub strony www (HTML, CSS, JS) pod nadzorem starszych specjalistów","30","2027-08-09");
+insert into stanowiska(nazwa_stanowiska,opis_stanowiska,stawka_godzinowa,data_waznosci_stanowiska) VALUES ("Mid Frontend","Mid Frontend Developer to specjalista odpowiedzialny za tworzenie interfejsów użytkownika, rozwijanie funkcjonalności, optymalizację wydajności oraz dbałość o kompatybilność między przeglądarkami","50","2027-08-09");
+insert into stanowiska(nazwa_stanowiska,opis_stanowiska,stawka_godzinowa,data_waznosci_stanowiska) VALUES ("senior Frontend","Senior Frontend Developer to ekspert projektujący i wdrażający zaawansowane, wydajne interfejsy użytkownika (UI) w aplikacjach webowych","80","2032-02-01");
+insert into stanowiska(nazwa_stanowiska,opis_stanowiska,stawka_godzinowa,data_waznosci_stanowiska) VALUES ("Junior backend","Junior Backend Developer to rola początkującego programisty odpowiedzialnego logikę serwera, bazy danych oraz interfejsy API","30","2028-04-22");
+insert into stanowiska(nazwa_stanowiska,opis_stanowiska,stawka_godzinowa,data_waznosci_stanowiska) VALUES ("Senior backend","Senior Backend Developer odpowiada za projektowanie, budowanie i utrzymanie stabilnej, bezpiecznej oraz skalowalnej architektury systemów informatycznych po stronie serwerowej","80","2032-10-12");
+UPDATE pracownicy SET pensja = 5750 WHERE identyfikator_pracownika=1;
+UPDATE pracownicy SET pensja = 5750 WHERE identyfikator_pracownika=10;
+UPDATE pracownicy SET pensja = 5750 WHERE identyfikator_pracownika=11;
+UPDATE pracownicy SET pensja = 11500 WHERE identyfikator_pracownika=12;
+UPDATE pracownicy SET pensja = 11500 WHERE identyfikator_pracownika=13;
+UPDATE stanowiska SET opis_stanowiska = "Tworzy oprogramowanie i prowadzi testy." WHERE identyfikator_stanowiska=1;
+SHOW COLUMNS FROM stanowiska;
+UPDATE projekty SET priorytet_projektu = 'wysoki' WHERE budżet_projektu > 30000;
+UPDATE dzialy SET budzet_roczny_dzialu = '150000' WHERE identyfikator_dzialu = 1;
+UPDATE premie SET typ_premii = 'stała' WHERE rok_przyznania_premii = 2025;
+SELECT * FROM `premie`
+ALTER TABLE pracownicy ADD COLUMN email varchar(50) UNIQUE;
+ALTER TABLE projekty ADD COLUMN liczba_etapow int DEFAULT 1;
+ALTER TABLE dzialy ADD COLUMN adres varchar(60);
+ALTER TABLE premie ADD COLUMN opis text;
+
+
+
+
+
+
+zad 1
+
+CREATE TABLE Pracownicy(
+identyfikator_pracownika int PRIMARY KEY AUTO_INCREMENT,
+imie_pracownika varchar(30) NOT NULL,
+nazwisko_pracownika varchar(40) NOT NULL,
+PESEL int(11) UNIQUE,
+pensja DECIMAL(10,2) DEFAULT 4000.00,
+data_zatrudnienia date NOT NULL,
+typ_etatu ENUM('pełny', '1/2', '1/4') DEFAULT 'pełny',
+numer_telefonu varchar(15) NULL
+);
+
+zad 2 
+CREATE TABLE Stanowiska(
+identyfikator_stanowiska int primary key AUTO_INCREMENT,
+nazwa_stanowiska varchar(40) NOT NULL,
+opis_stanowiska text,
+stawka_godzinowa decimal(10,2) DEFAULT 0,
+data_waznosci_stanowiska date
+);
+
+zad 3 
+CREATE TABLE Projekty(
+identyfikator_projektu int PRIMARY KEY AUTO_INCREMENT,
+nazwa_projektu varchar(50) NOT NULL,
+budżet_projektu decimal(10,2) DEFAULT 10000,
+data_rozpoczecia_projektu date NULL,
+priorytet_projektu ENUM('niski','średni','wysoki') DEFAULT 'średni',
+opis_projektu text NULL
+);
+
+zad 4 
+CREATE TABLE Dzialy(
+identyfikator_dzialu int PRIMARY KEY AUTO_INCREMENT,
+nazwa_dzialu varchar(30) NOT NULL,
+numer_telefonu_dzialu varchar(30) NULL,
+budzet_roczny_dzialu decimal(10,2) DEFAULT 0,
+data_utworzenia_dzialu date DEFAULT CURRENT_DATE
+);
+
+zad 5
+CREATE TABLE Premie(
+identyfikator_premii int PRIMARY KEY AUTO_INCREMENT,
+kwota_premii decimal(10,2) NOT NULL,
+rok_przyznania_premii YEAR NOT NULL,
+typ_premii ENUM('uznaniowa','stała','okolicznościowa') DEFAULT 'uznaniowa',
+data_wypłaty_premii DATE NULL
+);
+
+zad 6
+
+INSERT INTO dzialy(nazwa_dzialu,numer_telefonu_dzialu,budzet_roczny_dzialu,data_utworzenia_dzialu) VALUES("Dział 1","123123123","100000",CURRENT_DATE);
+INSERT INTO dzialy(nazwa_dzialu,numer_telefonu_dzialu,budzet_roczny_dzialu,data_utworzenia_dzialu) VALUES("Dział 2","890241852","120000",CURRENT_DATE);
+INSERT INTO dzialy(nazwa_dzialu,numer_telefonu_dzialu,budzet_roczny_dzialu,data_utworzenia_dzialu) VALUES("Dział 3","172990421","150000",CURRENT_DATE);
+INSERT INTO dzialy(nazwa_dzialu,numer_telefonu_dzialu,budzet_roczny_dzialu,data_utworzenia_dzialu) VALUES("Dział 4","172990421","150000",CURRENT_DATE);
+INSERT INTO dzialy(nazwa_dzialu,numer_telefonu_dzialu,budzet_roczny_dzialu,data_utworzenia_dzialu) VALUES("Dział 5","322990111","120000",CURRENT_DATE);
+
+INSERT into pracownicy(imie_pracownika,nazwisko_pracownika,PESEL,pensja,data_zatrudnienia,typ_etatu,numer_telefonu) VALUES ("Marcin","Wiśniewski","79062632911","5000",CURRENT_DATE,"pełny","768594321");
+INSERT into pracownicy(imie_pracownika,nazwisko_pracownika,PESEL,pensja,data_zatrudnienia,typ_etatu,numer_telefonu) VALUES ("Andrzej","Michalski","88071944539","5000",CURRENT_DATE,"1/2","223521987");
+INSERT into pracownicy(imie_pracownika,nazwisko_pracownika,PESEL,pensja,data_zatrudnienia,typ_etatu,numer_telefonu) VALUES ("Michał","Sikorski","99021945519","5000",CURRENT_DATE,"1/2","133855999");
+INSERT into pracownicy(imie_pracownika,nazwisko_pracownika,PESEL,pensja,data_zatrudnienia,typ_etatu,numer_telefonu) VALUES ("Kuba","Michałek","96092763291","10000",CURRENT_DATE,"pełny","544789654");
+INSERT into pracownicy(imie_pracownika,nazwisko_pracownika,PESEL,pensja,data_zatrudnienia,typ_etatu,numer_telefonu) VALUES ("Daniel","Szym","88042031642","10000",CURRENT_DATE,"pełny","534275889");
+
+INSERT into premie(kwota_premii, rok_przyznania_premii, typ_premii, data_wypłaty_premii) VALUES ("4000",2025,"uznaniowa",CURRENT_DATE);
+INSERT into premie(kwota_premii, rok_przyznania_premii, typ_premii, data_wypłaty_premii) VALUES ("1000",2026,"stała",CURRENT_DATE);
+INSERT into premie(kwota_premii, rok_przyznania_premii, typ_premii, data_wypłaty_premii) VALUES ("2000",2026,"stała",CURRENT_DATE);
+INSERT into premie(kwota_premii, rok_przyznania_premii, typ_premii, data_wypłaty_premii) VALUES ("5000",2026,"okolicznościowa",CURRENT_DATE);
+INSERT into premie(kwota_premii, rok_przyznania_premii, typ_premii, data_wypłaty_premii) VALUES ("2500",2026,"okolicznościowa",CURRENT_DATE);
+
+INSERT into projekty(nazwa_projektu,budżet_projektu,data_rozpoczecia_projektu,priorytet_projektu,opis_projektu) VALUES ("YouTube",100000,CURRENT_DATE,"wysoki","platforma społecznościowa do wrzucania filmów");
+INSERT into projekty(nazwa_projektu,budżet_projektu,data_rozpoczecia_projektu,priorytet_projektu,opis_projektu) VALUES ("TikTok",150000,"2016-03-10","średni","platforma społecznościowa do wrzucania krótkich filmików");
+INSERT into projekty(nazwa_projektu,budżet_projektu,data_rozpoczecia_projektu,priorytet_projektu,opis_projektu) VALUES ("Facebook",200000,"2010-01-10","niski","platforma społecznościowa do dzielenia się filmami i zdjęciami z najomymi");
+INSERT into projekty(nazwa_projektu,budżet_projektu,data_rozpoczecia_projektu,priorytet_projektu,opis_projektu) VALUES ("instagram",100000,"2014-03-11","średni","platforma społecznościowa do wrzucania zdjęć");
+INSERT into projekty(nazwa_projektu,budżet_projektu,data_rozpoczecia_projektu,priorytet_projektu,opis_projektu) VALUES ("Chess.com",50000,"2005-07-01","średni","strona do grania w szachy z ludzmi na całym świecie");
+
+insert into stanowiska(nazwa_stanowiska,opis_stanowiska,stawka_godzinowa,data_waznosci_stanowiska) VALUES ("Junior Frontend","początkujący programista odpowiedzialny za tworzenie wizualnej, interaktywnej strony aplikacji lub strony www (HTML, CSS, JS) pod nadzorem starszych specjalistów","30","2027-08-09");
+insert into stanowiska(nazwa_stanowiska,opis_stanowiska,stawka_godzinowa,data_waznosci_stanowiska) VALUES ("Mid Frontend","Mid Frontend Developer to specjalista odpowiedzialny za tworzenie interfejsów użytkownika, rozwijanie funkcjonalności, optymalizację wydajności oraz dbałość o kompatybilność między przeglądarkami","50","2027-08-09");
+insert into stanowiska(nazwa_stanowiska,opis_stanowiska,stawka_godzinowa,data_waznosci_stanowiska) VALUES ("senior Frontend","Senior Frontend Developer to ekspert projektujący i wdrażający zaawansowane, wydajne interfejsy użytkownika (UI) w aplikacjach webowych","80","2032-02-01");
+insert into stanowiska(nazwa_stanowiska,opis_stanowiska,stawka_godzinowa,data_waznosci_stanowiska) VALUES ("Junior backend","Junior Backend Developer to rola początkującego programisty odpowiedzialnego logikę serwera, bazy danych oraz interfejsy API","30","2028-04-22");
+insert into stanowiska(nazwa_stanowiska,opis_stanowiska,stawka_godzinowa,data_waznosci_stanowiska) VALUES ("Senior backend","Senior Backend Developer odpowiada za projektowanie, budowanie i utrzymanie stabilnej, bezpiecznej oraz skalowalnej architektury systemów informatycznych po stronie serwerowej","80","2032-10-12");
+
+zad7 
+-
+UPDATE pracownicy SET pensja = 5750 WHERE identyfikator_pracownika=1;
+UPDATE pracownicy SET pensja = 5750 WHERE identyfikator_pracownika=10;
+UPDATE pracownicy SET pensja = 5750 WHERE identyfikator_pracownika=11;
+UPDATE pracownicy SET pensja = 11500 WHERE identyfikator_pracownika=12;
+UPDATE pracownicy SET pensja = 11500 WHERE identyfikator_pracownika=13;
+
+-
+UPDATE stanowiska SET opis_stanowiska = "Tworzy oprogramowanie i prowadzi testy." WHERE identyfikator_stanowiska=1;
+
+-
+
+UPDATE projekty SET priorytet_projektu = 'wysoki' WHERE budżet_projektu > 30000;
+
+-
+UPDATE dzialy SET budzet_roczny_dzialu = '150000' WHERE identyfikator_dzialu = 1;
+
+-
+
+UPDATE premie SET typ_premii = 'stała' WHERE rok_przyznania_premii = 2025;
+
+zad 8
+
+ALTER TABLE pracownicy ADD COLUMN email varchar(50) UNIQUE;
+ALTER TABLE projekty ADD COLUMN liczba_etapow int DEFAULT 1;
+ALTER TABLE dzialy ADD COLUMN adres varchar(60);
+ALTER TABLE premie ADD COLUMN opis text;
